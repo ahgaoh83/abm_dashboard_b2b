@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensiba LLP — ABM Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060e1a;font-family:'DM Sans','Segoe UI',sans-serif;color:#d8e8f4;min-height:100vh}
+::-webkit-scrollbar{width:5px;background:#060e1a}
+::-webkit-scrollbar-thumb{background:#1a3050;border-radius:3px}
+button{font-family:inherit}
+
+/* NAV */
+.nav{background:#0d1c30;border-bottom:1px solid #1a3050;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,#0B7A75,#12A89D);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff}
+.nav-title{font-size:12.5px;font-weight:700;color:#fff;line-height:1.15}
+.nav-sub{font-size:8.5px;color:#5c7a8a;letter-spacing:0.12em}
+.nav-tabs{display:flex;gap:3px}
+.nav-tab{background:transparent;border:1px solid transparent;color:#5c7a8a;padding:4px 13px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600;text-transform:capitalize;transition:all 0.15s}
+.nav-tab.active{background:rgba(11,122,117,0.22);border-color:#0B7A75;color:#12A89D}
+.nav-tab:hover:not(.active){color:#d8e8f4}
+.nav-meta{display:flex;gap:10px;align-items:center;font-size:9.5px;color:#2a4a5a}
+.live-badge{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#22c55e;padding:2px 9px;border-radius:20px;font-size:9.5px;font-weight:700}
+
+/* MAIN */
+.main{padding:20px 24px;max-width:1440px;margin:0 auto}
+
+/* KPI CARDS */
+.kpi-grid{display:grid;gap:11px;margin-bottom:18px}
+.kpi-6{grid-template-columns:repeat(6,1fr)}
+.kpi-4{grid-template-columns:repeat(4,1fr)}
+.kpi-card{background:linear-gradient(140deg,#0f2040,#0d1c30);border:1px solid #1a3050;border-radius:10px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi-accent{position:absolute;top:0;left:0;width:3px;height:100%;border-radius:10px 0 0 10px}
+.kpi-label{font-size:9px;color:#5c7a8a;letter-spacing:0.14em;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.kpi-value{font-size:26px;font-weight:800;color:#fff;line-height:1;font-family:'Space Mono',monospace}
+.kpi-sub{font-size:10px;color:#2a4a5a;margin-top:4px}
+.kpi-delta{font-size:10px;font-weight:700;margin-top:3px}
+
+/* PANELS */
+.panel{background:linear-gradient(140deg,#0f2040,#0d1c30);border:1px solid #1a3050;border-radius:10px;padding:16px 18px}
+.panel-head{font-size:9px;font-weight:700;letter-spacing:0.18em;color:#D4920A;text-transform:uppercase;margin-bottom:11px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-main-side{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-bottom:14px}
+.grid-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* FUNNEL */
+.funnel-row{margin-bottom:6px}
+.funnel-label-row{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
+.funnel-track{height:16px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden}
+.funnel-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px}
+.funnel-fill span{font-size:8.5px;color:#000;font-weight:800}
+.funnel-conv{font-size:8.5px;color:#2a4a5a;text-align:right;margin-top:1px}
+.funnel-insight{margin-top:12px;padding:9px 11px;background:rgba(212,146,10,.1);border:1px solid rgba(212,146,10,.25);border-radius:7px}
+.funnel-insight-title{font-size:9px;color:#D4920A;font-weight:700;margin-bottom:2px}
+.funnel-insight-body{font-size:9.5px;color:#c8d8e8}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:9.5px;color:#5c7a8a}
+.legend-line{width:18px;height:2px;border-radius:1px}
+.legend-dot{width:8px;height:8px;border-radius:2px}
+
+/* VELOCITY CALLOUT */
+.velocity-callout{font-size:10px;font-weight:600;margin-top:8px}
+.velocity-callout-box{margin-top:10px;padding:9px 11px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:7px;font-size:10px;color:#22c55e}
+
+/* ACCOUNTS TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead tr{background:rgba(0,0,0,.25)}
+th{padding:9px 14px;text-align:left;font-size:9px;font-weight:700;color:#5c7a8a;letter-spacing:0.1em;text-transform:uppercase}
+tbody tr{border-bottom:1px solid rgba(26,48,80,.6)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+td{padding:11px 14px}
+.stage-pill{padding:3px 9px;border-radius:20px;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.stage-dot{width:5px;height:5px;border-radius:50%;display:block}
+.score-bar-wrap{display:flex;align-items:center;gap:7px}
+.score-bar-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px}
+.signal-pill{font-size:10px;color:#D4920A;background:rgba(212,146,10,.1);padding:2px 7px;border-radius:5px}
+.action-btn{background:rgba(11,122,117,.2);border:1px solid #0B7A75;color:#12A89D;padding:3px 9px;border-radius:5px;font-size:9.5px;font-weight:600;cursor:pointer}
+
+/* CHANNELS TABLE */
+.ch-table th{padding:8px 14px;font-size:9px;color:#5c7a8a;font-weight:700;letter-spacing:0.08em;text-transform:uppercase}
+.ch-table td{padding:10px 14px}
+.eff-bar-wrap{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;width:80px}
+.eff-bar-fill{height:100%;border-radius:3px}
+
+/* CPL LEGEND */
+.cpl-legend{display:flex;gap:14px;margin-top:7px}
+.cpl-legend-item{display:flex;align-items:center;gap:4px;font-size:9px;color:#5c7a8a}
+.cpl-dot{width:8px;height:8px;border-radius:2px}
+
+/* FORECAST PANEL */
+.forecast-grid{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:center}
+.forecast-stats{display:flex;flex-direction:column;gap:10px}
+.forecast-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,.03);border-radius:6px;border:1px solid #1a3050}
+.forecast-stat-label{font-size:10px;color:#5c7a8a}
+.forecast-stat-val{font-size:13px;font-weight:800;font-family:'Space Mono',monospace}
+
+/* FOOTER */
+.footer{margin-top:20px;padding-top:12px;border-top:1px solid #1a3050;display:flex;justify-content:space-between;font-size:9px;color:#2a4a5a}
+
+/* CHART CONTAINERS */
+.chart-box{position:relative;width:100%}
+
+/* HIDDEN */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">
+    <div class="nav-mark">S</div>
+    <div>
+      <div class="nav-title">Sensiba LLP</div>
+      <div class="nav-sub">ABM INTELLIGENCE PLATFORM</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('overview')">overview</button>
+    <button class="nav-tab" onclick="switchTab('accounts')">accounts</button>
+    <button class="nav-tab" onclick="switchTab('channels')">channels</button>
+    <button class="nav-tab" onclick="switchTab('velocity')">velocity</button>
+  </div>
+  <div class="nav-meta">
+    <span>Campaign Week 8 · Ahmed Gaoh</span>
+    <span class="live-badge">● LIVE</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═══ OVERVIEW ═══ -->
+  <div id="tab-overview" class="tab-panel active">
+    <div class="kpi-grid kpi-6">
+      <div class="kpi-card"><div class="kpi-accent" style="background:#12A89D"></div><div class="kpi-label">Accounts Reached</div><div class="kpi-value">78</div><div class="kpi-sub">of 100 Dream targets</div><div class="kpi-delta" style="color:#22c55e">▲ 12% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#D4920A"></div><div class="kpi-label">Engaged / Warm</div><div class="kpi-value">38</div><div class="kpi-sub">48.7% reach rate</div><div class="kpi-delta" style="color:#22c55e">▲ 18% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#F5B942"></div><div class="kpi-label">MQLs Generated</div><div class="kpi-value">17</div><div class="kpi-sub">44.7% engage→MQL</div><div class="kpi-delta" style="color:#22c55e">▲ 21% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#22c55e"></div><div class="kpi-label">Opportunities</div><div class="kpi-value">8</div><div class="kpi-sub">47% MQL→Opp rate</div><div class="kpi-delta" style="color:#22c55e">▲ 14% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#8b5cf6"></div><div class="kpi-label">Pipeline Value</div><div class="kpi-value">$1.71M</div><div class="kpi-sub">marketing influenced</div><div class="kpi-delta" style="color:#22c55e">▲ 9% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#3b82f6"></div><div class="kpi-label">Avg. Velocity</div><div class="kpi-value">35d</div><div class="kpi-sub">target→opportunity (↓37%)</div><div class="kpi-delta" style="color:#ef4444">▼ 37% vs prior period</div></div>
+    </div>
+
+    <div class="grid-main-side" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="panel-head">Weekly Campaign Performance — Accounts → MQLs → Opportunities</div>
+        <div class="chart-box" style="height:195px"><canvas id="chartWeekly"></canvas></div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-line" style="background:#12A89D"></div>Reached</div>
+          <div class="legend-item"><div class="legend-line" style="background:#D4920A"></div>Engaged</div>
+          <div class="legend-item"><div class="legend-line" style="background:#8b5cf6"></div>MQLs</div>
+          <div class="legend-item"><div class="legend-line" style="background:#22c55e"></div>Opps</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">ABM Conversion Funnel</div>
+        <div id="funnelContainer"></div>
+        <div class="funnel-insight">
+          <div class="funnel-insight-title">💡 Benchmark Beat</div>
+          <div class="funnel-insight-body">MQL→Opp rate 47% vs. B2B benchmark 28%. ABM precision is delivering.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-bottom">
+      <div class="panel">
+        <div class="panel-head">Pipeline Value by Channel ($K)</div>
+        <div class="chart-box" style="height:185px"><canvas id="chartChannelPipeline"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">Pipeline Velocity Trend (Days to Opportunity)</div>
+        <div class="chart-box" style="height:165px"><canvas id="chartVelocityOverview"></canvas></div>
+        <div class="velocity-callout" style="color:#22c55e">▲ 36% improvement since Jan — personalized ABM shortening the buying cycle every month.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ACCOUNTS ═══ -->
+  <div id="tab-accounts" class="tab-panel">
+    <div class="kpi-grid kpi-4">
+      <div class="kpi-card"><div class="kpi-accent" style="background:#12A89D"></div><div class="kpi-label">Dream 100 Loaded</div><div class="kpi-value">100</div><div class="kpi-sub">In Salesforce</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#D4920A"></div><div class="kpi-label">Accounts Reached</div><div class="kpi-value">78</div><div class="kpi-sub">78% penetration</div><div class="kpi-delta" style="color:#22c55e">▲ 12% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#22c55e"></div><div class="kpi-label">Hot Accounts (≥85)</div><div class="kpi-value">12</div><div class="kpi-sub">Propensity ≥ 85</div><div class="kpi-delta" style="color:#22c55e">▲ 33% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#8b5cf6"></div><div class="kpi-label">Avg. Propensity Score</div><div class="kpi-value">71</div><div class="kpi-sub">All active accts</div><div class="kpi-delta" style="color:#22c55e">▲ 8% vs prior period</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">Dream 100 Account Tracker — Real-Time Pipeline Intelligence</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th><th>Industry</th><th>Stage</th><th>Propensity Score</th>
+              <th>Buying Signal</th><th>Days in Stage</th><th>Est. Value</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="accountsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CHANNELS ═══ -->
+  <div id="tab-channels" class="tab-panel">
+    <div class="kpi-grid kpi-4">
+      <div class="kpi-card"><div class="kpi-accent" style="background:#12A89D"></div><div class="kpi-label">Total Pipeline</div><div class="kpi-value">$1.71M</div><div class="kpi-sub">All channels combined</div><div class="kpi-delta" style="color:#22c55e">▲ 9% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#D4920A"></div><div class="kpi-label">Best CPL</div><div class="kpi-value">$58</div><div class="kpi-sub">Email Nurture</div><div class="kpi-delta" style="color:#22c55e">▲ 22% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#F5B942"></div><div class="kpi-label">Top Pipeline Channel</div><div class="kpi-value">LinkedIn</div><div class="kpi-sub">$420K attributed</div><div class="kpi-delta" style="color:#22c55e">▲ 22% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#8b5cf6"></div><div class="kpi-label">Total MQLs</div><div class="kpi-value">83</div><div class="kpi-sub">Across all channels</div><div class="kpi-delta" style="color:#22c55e">▲ 17% vs prior period</div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="panel-head">Cost Per Lead by Channel ($)</div>
+        <div class="chart-box" style="height:210px"><canvas id="chartCPL"></canvas></div>
+        <div class="cpl-legend">
+          <div class="cpl-legend-item"><div class="cpl-dot" style="background:#22c55e"></div>&lt;$100 Efficient</div>
+          <div class="cpl-legend-item"><div class="cpl-dot" style="background:#f59e0b"></div>$100–160 Moderate</div>
+          <div class="cpl-legend-item"><div class="cpl-dot" style="background:#ef4444"></div>&gt;$160 Optimize</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">MQLs Generated by Channel</div>
+        <div class="chart-box" style="height:210px"><canvas id="chartMQLs"></canvas></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">Channel ROI Attribution Table — Marketing → Pipeline</div>
+      <table class="ch-table">
+        <thead>
+          <tr style="background:rgba(0,0,0,.2)">
+            <th>Channel</th><th>MQLs</th><th>Pipeline ($K)</th><th>CPL ($)</th>
+            <th>Pipeline / MQL</th><th>Efficiency Signal</th><th>Recommendation</th>
+          </tr>
+        </thead>
+        <tbody id="channelTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ VELOCITY ═══ -->
+  <div id="tab-velocity" class="tab-panel">
+    <div class="kpi-grid kpi-4">
+      <div class="kpi-card"><div class="kpi-accent" style="background:#12A89D"></div><div class="kpi-label">Avg. Days to Opp</div><div class="kpi-value">35d</div><div class="kpi-sub">↓ from 55d baseline</div><div class="kpi-delta" style="color:#ef4444">▼ 36% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#D4920A"></div><div class="kpi-label">Active Opportunities</div><div class="kpi-value">8</div><div class="kpi-sub">$1.71M pipeline</div><div class="kpi-delta" style="color:#22c55e">▲ 14% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#F5B942"></div><div class="kpi-label">Q3 Pipeline Forecast</div><div class="kpi-value">$2.59M</div><div class="kpi-sub">Velocity model output</div><div class="kpi-delta" style="color:#22c55e">▲ 51% vs prior period</div></div>
+      <div class="kpi-card"><div class="kpi-accent" style="background:#22c55e"></div><div class="kpi-label">Win Rate</div><div class="kpi-value">37.5%</div><div class="kpi-sub">3 of 8 closed won</div><div class="kpi-delta" style="color:#22c55e">▲ 5% vs prior period</div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="panel-head">Velocity Trend — Days from Target → Opportunity</div>
+        <div class="chart-box" style="height:200px"><canvas id="chartVelocityMain"></canvas></div>
+        <div class="velocity-callout-box">▲ Velocity beats target 5 of 8 months — personalization is compressing buying cycles.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">Propensity Score Distribution — Active Dream 100</div>
+        <div class="chart-box" style="height:200px"><canvas id="chartPropensity"></canvas></div>
+        <div class="legend" style="margin-top:8px">
+          <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>50–69 Monitor</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>70–89 Nurture</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>90+ Prioritize</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head">90-Day Pipeline Forecast — Velocity Model Output</div>
+      <div class="forecast-grid">
+        <div class="chart-box" style="height:170px"><canvas id="chartForecast"></canvas></div>
+        <div class="forecast-stats">
+          <div class="forecast-stat"><span class="forecast-stat-label">Current Pipeline</span><span class="forecast-stat-val" style="color:#12A89D">$1.71M</span></div>
+          <div class="forecast-stat"><span class="forecast-stat-label">Sep Forecast</span><span class="forecast-stat-val" style="color:#D4920A">$2.05M</span></div>
+          <div class="forecast-stat"><span class="forecast-stat-label">Q4 Nov Forecast</span><span class="forecast-stat-val" style="color:#F5B942">$2.59M</span></div>
+          <div class="forecast-stat"><span class="forecast-stat-label">Growth Projection</span><span class="forecast-stat-val" style="color:#22c55e">+51.5%</span></div>
+          <div class="forecast-stat"><span class="forecast-stat-label">Model Confidence</span><span class="forecast-stat-val" style="color:#f59e0b">84%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Sensiba LLP · ABM Intelligence Platform · Built by Ahmed Gaoh</span>
+    <span>Data Sources: HubSpot · Salesforce · LinkedIn · Google Ads · Clay</span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ── DATA ──────────────────────────────────────────────────────────
+const weeklyTrend = [
+  { week:"Wk1", reached:18, engaged:5,  mqls:2,  opps:0 },
+  { week:"Wk2", reached:26, engaged:9,  mqls:4,  opps:1 },
+  { week:"Wk3", reached:34, engaged:12, mqls:5,  opps:1 },
+  { week:"Wk4", reached:41, engaged:16, mqls:7,  opps:2 },
+  { week:"Wk5", reached:55, engaged:21, mqls:9,  opps:3 },
+  { week:"Wk6", reached:62, engaged:26, mqls:11, opps:5 },
+  { week:"Wk7", reached:70, engaged:31, mqls:14, opps:6 },
+  { week:"Wk8", reached:78, engaged:38, mqls:17, opps:8 },
+];
+const channelPerf = [
+  { name:"LinkedIn Ads",  pipeline:420, mqls:18, cpl:148, color:"#0B7A75" },
+  { name:"Google Search", pipeline:310, mqls:13, cpl:192, color:"#12A89D" },
+  { name:"Email Nurture", pipeline:265, mqls:22, cpl:58,  color:"#D4920A" },
+  { name:"Webinars",      pipeline:190, mqls:9,  cpl:210, color:"#8b5cf6" },
+  { name:"ABM Outreach",  pipeline:380, mqls:14, cpl:88,  color:"#3b82f6" },
+  { name:"Retargeting",   pipeline:145, mqls:7,  cpl:72,  color:"#f59e0b" },
+];
+const velocityData = [
+  { month:"Jan", days:55, target:50 },
+  { month:"Feb", days:51, target:50 },
+  { month:"Mar", days:48, target:48 },
+  { month:"Apr", days:52, target:48 },
+  { month:"May", days:44, target:46 },
+  { month:"Jun", days:41, target:46 },
+  { month:"Jul", days:38, target:44 },
+  { month:"Aug", days:35, target:44 },
+];
+const propensityBuckets = [
+  { range:"50–59", count:8,  fill:"#3b82f6" },
+  { range:"60–69", count:14, fill:"#3b82f6" },
+  { range:"70–79", count:21, fill:"#f59e0b" },
+  { range:"80–89", count:18, fill:"#f59e0b" },
+  { range:"90–100",count:12, fill:"#22c55e" },
+];
+const funnelSteps = [
+  { label:"Dream 100 Targets", val:100, pct:100,  color:"#0B7A75" },
+  { label:"Accounts Reached",  val:78,  pct:78,   color:"#12A89D" },
+  { label:"Engaged / Warm",    val:38,  pct:48.7, color:"#D4920A" },
+  { label:"MQLs Generated",    val:17,  pct:44.7, color:"#F5B942" },
+  { label:"Opportunities",     val:8,   pct:47.1, color:"#8b5cf6" },
+  { label:"Closed Won",        val:3,   pct:37.5, color:"#22c55e" },
+];
+const accounts = [
+  { name:"Acme Manufacturing",  industry:"Manufacturing",   stage:"Opportunity", score:92, signal:"New CFO → Q4 audit",      days:14, value:280 },
+  { name:"SkyTech Solutions",   industry:"Technology",      stage:"Opportunity", score:88, signal:"SOC 2 mandate",            days:9,  value:195 },
+  { name:"Coastal Restaurant",  industry:"Restaurant",      stage:"Opportunity", score:90, signal:"Franchise audit cycle",    days:19, value:160 },
+  { name:"Pacific Ventures",    industry:"Venture Capital", stage:"MQL",         score:86, signal:"Series B closed",          days:8,  value:null },
+  { name:"Bay Area Biotech",    industry:"Technology",      stage:"MQL",         score:84, signal:"HIPAA compliance push",    days:6,  value:null },
+  { name:"GreenPath Const.",    industry:"Construction",    stage:"Engaged",     score:74, signal:"Audit due Q3",             days:22, value:null },
+  { name:"Redwood Agri",        industry:"Agribusiness",    stage:"Engaged",     score:71, signal:"ESG reporting required",   days:31, value:null },
+  { name:"Harbor Real Estate",  industry:"Real Estate",     stage:"Reached",     score:58, signal:"Portfolio expansion",      days:45, value:null },
+  { name:"Delta Distribution",  industry:"Distribution",    stage:"Reached",     score:52, signal:"ERP + compliance upgrade", days:38, value:null },
+];
+const STAGE = {
+  "Opportunity": { bg:"rgba(34,197,94,.12)",  text:"#4ade80", dot:"#22c55e" },
+  "MQL":         { bg:"rgba(245,158,11,.12)", text:"#fbbf24", dot:"#f59e0b" },
+  "Engaged":     { bg:"rgba(59,130,246,.12)", text:"#93c5fd", dot:"#3b82f6" },
+  "Reached":     { bg:"rgba(139,92,246,.12)", text:"#c4b5fd", dot:"#8b5cf6" },
+};
+
+// ── CHART DEFAULTS ───────────────────────────────────────────────
+const GRID = { color:"rgba(26,48,80,0.5)", drawBorder:false };
+const TICK = { color:"#5c7a8a", font:{ size:10 } };
+const NO_LEGEND = { display:false };
+const TOOLTIP_BG = { backgroundColor:"#0a1628", borderColor:"#1a3050", borderWidth:1, titleColor:"#5c7a8a", bodyColor:"#d8e8f4", padding:10 };
+
+// ── TAB SWITCHING ────────────────────────────────────────────────
+let activeTab = "overview";
+const chartInstances = {};
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach(b => { if(b.textContent === tab) b.classList.add("active"); });
+  activeTab = tab;
+  setTimeout(() => initTabCharts(tab), 50);
+}
+
+function destroyChart(id) {
+  if (chartInstances[id]) { chartInstances[id].destroy(); delete chartInstances[id]; }
+}
+
+function initTabCharts(tab) {
+  if (tab === "overview") {
+    destroyChart("chartWeekly"); destroyChart("chartChannelPipeline"); destroyChart("chartVelocityOverview");
+    buildWeeklyChart(); buildChannelPipelineChart(); buildVelocityOverviewChart();
+  } else if (tab === "channels") {
+    destroyChart("chartCPL"); destroyChart("chartMQLs");
+    buildCPLChart(); buildMQLsChart();
+  } else if (tab === "velocity") {
+    destroyChart("chartVelocityMain"); destroyChart("chartPropensity"); destroyChart("chartForecast");
+    buildVelocityMainChart(); buildPropensityChart(); buildForecastChart();
+  }
+}
+
+// ── BUILD FUNNEL HTML ─────────────────────────────────────────────
+function buildFunnel() {
+  const container = document.getElementById("funnelContainer");
+  let html = '<div style="display:flex;flex-direction:column;gap:6px">';
+  funnelSteps.forEach((f, i) => {
+    const showPct = f.pct > 20;
+    html += `<div class="funnel-row">
+      <div class="funnel-label-row">
+        <span style="color:#5c7a8a">${f.label}</span>
+        <span style="color:#fff;font-weight:700;font-family:'Space Mono',monospace">${f.val}</span>
+      </div>
+      <div class="funnel-track">
+        <div class="funnel-fill" style="width:${f.pct}%;background:${f.color}">
+          ${showPct ? `<span>${f.pct}%</span>` : ""}
+        </div>
+      </div>
+      ${i < funnelSteps.length - 1 ? `<div class="funnel-conv">↓ ${Math.round((funnelSteps[i+1].val / f.val)*100)}% conv.</div>` : ""}
+    </div>`;
+  });
+  html += "</div>";
+  container.innerHTML = html;
+}
+
+// ── BUILD ACCOUNTS TABLE ──────────────────────────────────────────
+function buildAccountsTable() {
+  const tbody = document.getElementById("accountsTableBody");
+  let html = "";
+  accounts.forEach((r, i) => {
+    const sc = STAGE[r.stage];
+    const urgColor = r.days < 15 ? "#f59e0b" : r.days < 30 ? "#d8e8f4" : "#5c7a8a";
+    const urgWeight = r.days < 15 ? "700" : "400";
+    const scoreColor = r.score >= 85 ? "#22c55e" : r.score >= 70 ? "#f59e0b" : "#5c7a8a";
+    const barColor = r.score >= 85 ? "#22c55e" : r.score >= 70 ? "#f59e0b" : "#3b82f6";
+    html += `<tr>
+      <td style="font-size:12px;font-weight:600;color:#fff">${r.name}</td>
+      <td style="font-size:11px;color:#5c7a8a">${r.industry}</td>
+      <td><span class="stage-pill" style="background:${sc.bg};color:${sc.text}"><span class="stage-dot" style="background:${sc.dot}"></span>${r.stage}</span></td>
+      <td>
+        <div class="score-bar-wrap">
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:${r.score}%;background:${barColor}"></div></div>
+          <span style="font-size:11px;font-weight:700;color:${scoreColor};min-width:22px;font-family:'Space Mono',monospace">${r.score}</span>
+        </div>
+      </td>
+      <td><span class="signal-pill">⚡ ${r.signal}</span></td>
+      <td style="font-size:11px;color:${urgColor};font-weight:${urgWeight}">${r.days}d ${r.days < 15 ? "⚠" : ""}</td>
+      <td style="font-size:11px;color:${r.value ? "#F5B942" : "#2a4a5a"};font-family:'Space Mono',monospace">${r.value ? "$" + r.value + "K" : "—"}</td>
+      <td><button class="action-btn">${r.stage === "Opportunity" ? "View Deal" : "Nurture →"}</button></td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+// ── BUILD CHANNELS TABLE ──────────────────────────────────────────
+function buildChannelTable() {
+  const tbody = document.getElementById("channelTableBody");
+  let html = "";
+  channelPerf.forEach((r, i) => {
+    const ppm = Math.round(r.pipeline / r.mqls);
+    const rec = r.cpl < 100 && r.pipeline > 200
+      ? { t:"↑ Scale Budget", c:"#22c55e" }
+      : r.cpl > 180
+      ? { t:"⚠ Optimize", c:"#f59e0b" }
+      : { t:"✓ Maintain", c:"#5c7a8a" };
+    const cplColor = r.cpl < 100 ? "#22c55e" : r.cpl < 160 ? "#f59e0b" : "#ef4444";
+    const effWidth = Math.min(100, r.pipeline / 4.2);
+    const rowBg = i % 2 !== 0 ? "rgba(255,255,255,.015)" : "transparent";
+    html += `<tr style="border-bottom:1px solid rgba(26,48,80,.5);background:${rowBg}">
+      <td style="padding:10px 14px;font-weight:600;font-size:12px"><span style="color:${r.color}">●</span> ${r.name}</td>
+      <td style="padding:10px 14px;font-size:11px;color:#5c7a8a">${r.mqls}</td>
+      <td style="padding:10px 14px;font-size:11px;color:#D4920A;font-weight:700;font-family:'Space Mono',monospace">$${r.pipeline}K</td>
+      <td style="padding:10px 14px;font-size:11px;color:${cplColor};font-weight:700;font-family:'Space Mono',monospace">$${r.cpl}</td>
+      <td style="padding:10px 14px;font-size:11px;color:#5c7a8a;font-family:'Space Mono',monospace">$${ppm}K</td>
+      <td style="padding:10px 14px"><div class="eff-bar-wrap"><div class="eff-bar-fill" style="width:${effWidth}%;background:${r.color}"></div></div></td>
+      <td style="padding:10px 14px;font-size:10.5px;font-weight:700;color:${rec.c}">${rec.t}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+// ── CHARTS ────────────────────────────────────────────────────────
+function buildWeeklyChart() {
+  const ctx = document.getElementById("chartWeekly").getContext("2d");
+  chartInstances["chartWeekly"] = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: weeklyTrend.map(d => d.week),
+      datasets: [
+        { label:"Reached",      data: weeklyTrend.map(d=>d.reached), borderColor:"#12A89D", backgroundColor:"rgba(18,168,157,0.15)", fill:true, tension:0.4, pointRadius:2, borderWidth:2 },
+        { label:"Engaged",      data: weeklyTrend.map(d=>d.engaged), borderColor:"#D4920A", backgroundColor:"rgba(212,146,10,0.1)",  fill:true, tension:0.4, pointRadius:2, borderWidth:2 },
+        { label:"MQLs",         data: weeklyTrend.map(d=>d.mqls),    borderColor:"#8b5cf6", backgroundColor:"rgba(139,92,246,0.1)",  fill:true, tension:0.4, pointRadius:2, borderWidth:2 },
+        { label:"Opportunities",data: weeklyTrend.map(d=>d.opps),    borderColor:"#22c55e", backgroundColor:"rgba(34,197,94,0.1)",   fill:true, tension:0.4, pointRadius:2, borderWidth:2 },
+      ]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:NO_LEGEND, tooltip:TOOLTIP_BG },
+      scales:{ x:{grid:GRID,ticks:TICK}, y:{grid:GRID,ticks:TICK} } }
+  });
+}
+
+function buildChannelPipelineChart() {
+  const ctx = document.getElementById("chartChannelPipeline").getContext("2d");
+  chartInstances["chartChannelPipeline"] = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: channelPerf.map(d=>d.name),
+      datasets: [{ label:"Pipeline $K", data: channelPerf.map(d=>d.pipeline), backgroundColor: channelPerf.map(d=>d.color), borderRadius:4, barThickness:12 }]
+    },
+    options: {
+      indexAxis:"y", responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:NO_LEGEND, tooltip:{ ...TOOLTIP_BG, callbacks:{ label: ctx => `$${ctx.parsed.x}K` } } },
+      scales:{
+        x:{ grid:GRID, ticks:{ ...TICK, callback: v => "$"+v+"K" } },
+        y:{ grid:{ display:false }, ticks:TICK }
+      }
+    }
+  });
+}
+
+function buildVelocityOverviewChart() {
+  const ctx = document.getElementById("chartVelocityOverview").getContext("2d");
+  chartInstances["chartVelocityOverview"] = new Chart(ctx, {
+    type:"line",
+    data:{
+      labels: velocityData.map(d=>d.month),
+      datasets:[
+        { label:"Actual (days)", data:velocityData.map(d=>d.days),   borderColor:"#D4920A", borderWidth:2.5, pointRadius:3, pointBackgroundColor:"#D4920A", tension:0.3 },
+        { label:"Target",        data:velocityData.map(d=>d.target), borderColor:"#1a3050", borderWidth:1.5, borderDash:[5,4], pointRadius:0, tension:0.3 },
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:NO_LEGEND, tooltip:TOOLTIP_BG },
+      scales:{ x:{grid:GRID,ticks:TICK}, y:{grid:GRID,ticks:TICK, min:25, max:65} } }
+  });
+}
+
+function buildCPLChart() {
+  const ctx = document.getElementById("chartCPL").getContext("2d");
+  chartInstances["chartCPL"] = new Chart(ctx, {
+    type:"bar",
+    data:{
+      labels: channelPerf.map(d=>d.name),
+      datasets:[{
+        label:"CPL $",
+        data: channelPerf.map(d=>d.cpl),
+        backgroundColor: channelPerf.map(d => d.cpl < 100 ? "#22c55e" : d.cpl < 160 ? "#f59e0b" : "#ef4444"),
+        borderRadius:4
+      }]
+    },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:NO_LEGEND, tooltip:{ ...TOOLTIP_BG, callbacks:{ label: ctx => `$${ctx.parsed.y}` } } },
+      scales:{ x:{grid:GRID,ticks:{ ...TICK, font:{size:8.5} }}, y:{grid:GRID,ticks:TICK} } }
+  });
+}
+
+function buildMQLsChart() {
+  const ctx = document.getElementById("chartMQLs").getContext("2d");
+  chartInstances["chartMQLs"] = new Chart(ctx, {
+    type:"bar",
+    data:{
+      labels: channelPerf.map(d=>d.name),
+      datasets:[{ label:"MQLs", data:channelPerf.map(d=>d.mqls), backgroundColor:channelPerf.map(d=>d.color), borderRadius:4 }]
+    },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:NO_LEGEND, tooltip:TOOLTIP_BG },
+      scales:{ x:{grid:GRID,ticks:{ ...TICK, font:{size:8.5} }}, y:{grid:GRID,ticks:TICK} } }
+  });
+}
+
+function buildVelocityMainChart() {
+  const ctx = document.getElementById("chartVelocityMain").getContext("2d");
+  chartInstances["chartVelocityMain"] = new Chart(ctx, {
+    type:"line",
+    data:{
+      labels: velocityData.map(d=>d.month),
+      datasets:[
+        { label:"Actual (days)", data:velocityData.map(d=>d.days),   borderColor:"#D4920A", borderWidth:2.5, pointRadius:3.5, pointBackgroundColor:"#D4920A", tension:0.3 },
+        { label:"Target (days)", data:velocityData.map(d=>d.target), borderColor:"#1a3050", borderWidth:1.5, borderDash:[5,4], pointRadius:0, tension:0.3 },
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:NO_LEGEND, tooltip:TOOLTIP_BG },
+      scales:{ x:{grid:GRID,ticks:TICK}, y:{grid:GRID,ticks:TICK,min:25,max:65} } }
+  });
+}
+
+function buildPropensityChart() {
+  const ctx = document.getElementById("chartPropensity").getContext("2d");
+  chartInstances["chartPropensity"] = new Chart(ctx, {
+    type:"bar",
+    data:{
+      labels: propensityBuckets.map(d=>d.range),
+      datasets:[{ label:"Accounts", data:propensityBuckets.map(d=>d.count), backgroundColor:propensityBuckets.map(d=>d.fill), borderRadius:4 }]
+    },
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:NO_LEGEND, tooltip:TOOLTIP_BG },
+      scales:{ x:{grid:GRID,ticks:{ ...TICK, font:{size:9.5} }}, y:{grid:GRID,ticks:TICK} } }
+  });
+}
+
+function buildForecastChart() {
+  const ctx = document.getElementById("chartForecast").getContext("2d");
+  const labels = ["Aug (Act)", "Sep", "Oct", "Nov"];
+  const actual   = [1710, null, null, null];
+  const forecast = [1710, 2050, 2310, 2590];
+  chartInstances["chartForecast"] = new Chart(ctx, {
+    type:"line",
+    data:{
+      labels,
+      datasets:[
+        { label:"Actual",   data:actual,   borderColor:"#12A89D", backgroundColor:"rgba(18,168,157,0.2)", fill:true, borderWidth:2.5, pointRadius:3, pointBackgroundColor:"#12A89D", tension:0.3, spanGaps:false },
+        { label:"Forecast", data:forecast, borderColor:"#D4920A", backgroundColor:"rgba(212,146,10,0.12)", fill:true, borderWidth:2, borderDash:[6,3], pointRadius:3, pointBackgroundColor:"#D4920A", tension:0.3, spanGaps:true },
+      ]
+    },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:NO_LEGEND, tooltip:{ ...TOOLTIP_BG, callbacks:{ label: ctx => `$${(ctx.parsed.y/1000).toFixed(2)}M` } } },
+      scales:{
+        x:{grid:GRID,ticks:TICK},
+        y:{grid:GRID,ticks:{ ...TICK, callback: v => `$${(v/1000).toFixed(1)}M` }}
+      }
+    }
+  });
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+buildFunnel();
+buildAccountsTable();
+buildChannelTable();
+setTimeout(() => {
+  buildWeeklyChart();
+  buildChannelPipelineChart();
+  buildVelocityOverviewChart();
+}, 100);
+</script>
+</body>
+</html>
